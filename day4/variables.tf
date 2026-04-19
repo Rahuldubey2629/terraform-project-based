@@ -13,10 +13,19 @@ variable "tag-value" {
   }
 }
 
-variable "count_value" {
-  default     = 1
-  type        = number
+# using the count method and as list variable for creating multiple storage accounts based on the length of the storage_acc_name variable. The name of each storage account is determined by the value at the corresponding index in the storage_acc_name list. The resource group name and location are derived from the azurerm_resource_group.az-rg resource. The account tier and replication type are set to the first values in their respective lists. Tags are applied to each storage account using values from the tag-value map variable.
+
+# variable "storage_acc_name" {
+#   type        = list(string)
+#   description = "No of storage accounts will be created"
+#   default = [ "testing2823727","abdj288883" ]
+# }
+
+# using for each as set or map for creating multiple storage accounts based on the length of the for_each_value variable. The name of each storage account is determined by the value at the corresponding index in the storage_acc_name list. The resource group name and location are derived from the azurerm_resource_group.az-rg resource. The account tier and replication type are set to the first values in their respective lists. Tags are applied to each storage account using values from the tag-value map variable.
+variable "storage_acc_name" {
+  type        = set(string)
   description = "No of storage accounts will be created"
+  default     = ["testing2823727", "abdj288883"]
 }
 
 variable "for_each_value" {
